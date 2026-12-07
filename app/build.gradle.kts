@@ -39,8 +39,9 @@ kotlin {
 }
 
 dependencies {
-    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
-    implementation("androidx.activity:activity-compose:1.13.0")
+    // 升到 2026.x / activity-compose 1.13 会传递引入 core 1.19，要求 AGP 9.1+ 与 compileSdk 37
+    implementation(platform("androidx.compose:compose-bom:2025.12.01"))
+    implementation("androidx.activity:activity-compose:1.11.0")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.material3:material3")
 }
