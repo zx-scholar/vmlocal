@@ -19,6 +19,8 @@ import java.util.Locale
 
 class MockLocationService : Service() {
 
+    enum class Status { IDLE, RUNNING, ERROR }
+
     private lateinit var locationManager: LocationManager
     private val handler = Handler(Looper.getMainLooper())
     private var targetLat = 0.0
@@ -181,8 +183,6 @@ class MockLocationService : Service() {
             LocationManager.GPS_PROVIDER,
             LocationManager.NETWORK_PROVIDER
         )
-
-        enum class Status { IDLE, RUNNING, ERROR }
 
         val status = mutableStateOf(Status.IDLE)
         val message = mutableStateOf("")
